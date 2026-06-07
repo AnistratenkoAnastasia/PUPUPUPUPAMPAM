@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "author": "Access Control Project",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ssd1306",
+      "id": "oled1",
+      "top": -150,
+      "left": 50,
+      "attrs": { "i2cAddress": "0x3C" }
+    },
+    {
+      "type": "wokwi-pn532",
+      "id": "nfc1",
+      "top": -150,
+      "left": -150,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-keypad",
+      "id": "keypad1",
+      "top": 100,
+      "left": 50,
+      "attrs": {
+        "rows": 4,
+        "columns": 3,
+        "labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"]
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer1",
+      "top": 100,
+      "left": -100,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 150,
+      "left": -100,
+      "attrs": { "color": "green" }
+    }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []],
+    
+    ["oled1:SDA", "esp:D21", "green", ["h-10.4", "v-49.6", "h-38.4"]],
+    ["oled1:SCL", "esp:D22", "green", ["h0.8", "v-68.8", "h-38.4"]],
+    ["oled1:VCC", "esp:3V3", "red", []],
+    ["oled1:GND", "esp:GND.1", "black", []],
+    
+    ["nfc1:SDA", "esp:D5", "blue", []],
+    ["nfc1:SCL", "esp:D18", "blue", []],
+    ["nfc1:IRQ", "esp:D23", "blue", []],
+    ["nfc1:RST", "esp:D19", "blue", []],
+    ["nfc1:VCC", "esp:3V3", "red", []],
+    ["nfc1:GND", "esp:GND.2", "black", []],
+    
+    ["keypad1:C1", "esp:D25", "purple", []],
+    ["keypad1:C2", "esp:D26", "purple", []],
+    ["keypad1:C3", "esp:D27", "purple", []],
+    ["keypad1:R1", "esp:D12", "orange", []],
+    ["keypad1:R2", "esp:D13", "orange", []],
+    ["keypad1:R3", "esp:D14", "orange", []],
+    ["keypad1:R4", "esp:D15", "orange", []],
+    
+    ["buzzer1:VCC", "esp:D32", "red", []],
+    ["buzzer1:GND", "esp:GND.3", "black", []],
+    
+    ["led1:anode", "esp:D33", "green", []],
+    ["led1:cathode", "esp:GND.4", "black", []]
+  ]
+}
