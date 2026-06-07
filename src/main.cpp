@@ -1,18 +1,18 @@
 #include <Arduino.h>
+#include "AccessControlSystem.h"
 
-// put function declarations here:
-int myFunction(int, int);
+// Глобальный экземпляр системы
+AccessControlSystem accessControlSystem;
 
 void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+    // Инициализация всей системы
+    accessControlSystem.begin();
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-}
-
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+    // Основной цикл системы
+    accessControlSystem.loop();
+    
+    // Небольшая задержка для стабильности
+    delay(10);
 }

@@ -1,83 +1,187 @@
 {
   "version": 1,
-  "author": "Access Control Project",
+  "author": "Access Control System",
   "editor": "wokwi",
   "parts": [
     {
-      "type": "wokwi-esp32-devkit-v1",
-      "id": "esp",
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp32",
       "top": 0,
       "left": 0,
-      "attrs": {}
+      "attrs": {
+        "mmc": "128MB"
+      }
     },
     {
-      "type": "wokwi-ssd1306",
-      "id": "oled1",
+      "type": "wokwi-mfrc522",
+      "id": "rfid1",
       "top": -150,
-      "left": 50,
-      "attrs": { "i2cAddress": "0x3C" }
+      "left": 200,
+      "attrs": {
+        "label": "NFC Reader (Entry)"
+      }
     },
     {
-      "type": "wokwi-pn532",
-      "id": "nfc1",
+      "type": "wokwi-mfrc522",
+      "id": "rfid2",
       "top": -150,
-      "left": -150,
-      "attrs": {}
+      "left": 450,
+      "attrs": {
+        "label": "NFC Reader (Exit)"
+      }
     },
     {
       "type": "wokwi-keypad",
       "id": "keypad1",
-      "top": 100,
-      "left": 50,
+      "top": -50,
+      "left": 200,
       "attrs": {
-        "rows": 4,
-        "columns": 3,
-        "labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"]
+        "label": "Keypad (Entry)",
+        "keys": "123456789*0#"
+      }
+    },
+    {
+      "type": "wokwi-keypad",
+      "id": "keypad2",
+      "top": -50,
+      "left": 450,
+      "attrs": {
+        "label": "Keypad (Exit)",
+        "keys": "123456789*0#"
+      }
+    },
+    {
+      "type": "wokwi-oled",
+      "id": "oled1",
+      "top": 50,
+      "left": 200,
+      "attrs": {
+        "label": "OLED (Entry)",
+        "cols": "16",
+        "rows": "2"
+      }
+    },
+    {
+      "type": "wokwi-oled",
+      "id": "oled2",
+      "top": 50,
+      "left": 450,
+      "attrs": {
+        "label": "OLED (Exit)",
+        "cols": "16",
+        "rows": "2"
       }
     },
     {
       "type": "wokwi-buzzer",
-      "id": "buzzer1",
-      "top": 100,
-      "left": -100,
-      "attrs": {}
+      "id": "buzzer",
+      "top": 150,
+      "left": 320,
+      "attrs": {
+        "label": "Siren"
+      }
     },
     {
       "type": "wokwi-led",
-      "id": "led1",
+      "id": "ledRed",
       "top": 150,
-      "left": -100,
-      "attrs": { "color": "green" }
+      "left": 280,
+      "attrs": {
+        "label": "Access Denied (Red)",
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 150,
+      "left": 360,
+      "attrs": {
+        "label": "Access Granted (Green)",
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": 250,
+      "left": 320,
+      "attrs": {
+        "label": "Door Lock",
+        "minAngle": "0",
+        "maxAngle": "180",
+        "startAngle": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnAdmin",
+      "top": 250,
+      "left": 200,
+      "attrs": {
+        "label": "Admin Button"
+      }
     }
   ],
   "connections": [
-    ["esp:TX0", "$serialMonitor:RX", "", []],
-    ["esp:RX0", "$serialMonitor:TX", "", []],
+    ["esp32:GND", "rfid1:GND", "blue", []],
+    ["esp32:5V", "rfid1:5V", "red", []],
+    ["esp32:GPIO5", "rfid1:SS", "green", []],
+    ["esp32:GPIO23", "rfid1:MOSI", "orange", []],
+    ["esp32:GPIO19", "rfid1:MISO", "purple", []],
+    ["esp32:GPIO18", "rfid1:SCK", "yellow", []],
+    ["esp32:GPIO4", "rfid1:RST", "brown", []],
     
-    ["oled1:SDA", "esp:D21", "green", ["h-10.4", "v-49.6", "h-38.4"]],
-    ["oled1:SCL", "esp:D22", "green", ["h0.8", "v-68.8", "h-38.4"]],
-    ["oled1:VCC", "esp:3V3", "red", []],
-    ["oled1:GND", "esp:GND.1", "black", []],
+    ["esp32:GND", "rfid2:GND", "blue", []],
+    ["esp32:5V", "rfid2:5V", "red", []],
+    ["esp32:GPIO15", "rfid2:SS", "green", []],
+    ["esp32:GPIO23", "rfid2:MOSI", "orange", []],
+    ["esp32:GPIO19", "rfid2:MISO", "purple", []],
+    ["esp32:GPIO18", "rfid2:SCK", "yellow", []],
+    ["esp32:GPIO2", "rfid2:RST", "brown", []],
     
-    ["nfc1:SDA", "esp:D5", "blue", []],
-    ["nfc1:SCL", "esp:D18", "blue", []],
-    ["nfc1:IRQ", "esp:D23", "blue", []],
-    ["nfc1:RST", "esp:D19", "blue", []],
-    ["nfc1:VCC", "esp:3V3", "red", []],
-    ["nfc1:GND", "esp:GND.2", "black", []],
+    ["esp32:GPIO14", "keypad1:C1", "gray", []],
+    ["esp32:GPIO27", "keypad1:C2", "gray", []],
+    ["esp32:GPIO26", "keypad1:C3", "gray", []],
+    ["esp32:GPIO25", "keypad1:C4", "gray", []],
+    ["esp32:GPIO33", "keypad1:R1", "pink", []],
+    ["esp32:GPIO32", "keypad1:R2", "pink", []],
+    ["esp32:GPIO35", "keypad1:R3", "pink", []],
+    ["esp32:GPIO34", "keypad1:R4", "pink", []],
     
-    ["keypad1:C1", "esp:D25", "purple", []],
-    ["keypad1:C2", "esp:D26", "purple", []],
-    ["keypad1:C3", "esp:D27", "purple", []],
-    ["keypad1:R1", "esp:D12", "orange", []],
-    ["keypad1:R2", "esp:D13", "orange", []],
-    ["keypad1:R3", "esp:D14", "orange", []],
-    ["keypad1:R4", "esp:D15", "orange", []],
+    ["esp32:GPIO12", "keypad2:C1", "gray", []],
+    ["esp32:GPIO13", "keypad2:C2", "gray", []],
+    ["esp32:GPIO17", "keypad2:C3", "gray", []],
+    ["esp32:GPIO16", "keypad2:C4", "gray", []],
+    ["esp32:GPIO21", "keypad2:R1", "pink", []],
+    ["esp32:GPIO22", "keypad2:R2", "pink", []],
+    ["esp32:GPIO23", "keypad2:R3", "pink", []],
+    ["esp32:GPIO24", "keypad2:R4", "pink", []],
     
-    ["buzzer1:VCC", "esp:D32", "red", []],
-    ["buzzer1:GND", "esp:GND.3", "black", []],
+    ["esp32:GND", "oled1:GND", "blue", []],
+    ["esp32:3V3", "oled1:VCC", "red", []],
+    ["esp32:GPIO21", "oled1:SCL", "orange", []],
+    ["esp32:GPIO22", "oled1:SDA", "yellow", []],
     
-    ["led1:anode", "esp:D33", "green", []],
-    ["led1:cathode", "esp:GND.4", "black", []]
+    ["esp32:GND", "oled2:GND", "blue", []],
+    ["esp32:3V3", "oled2:VCC", "red", []],
+    ["esp32:GPIO25", "oled2:SCL", "orange", []],
+    ["esp32:GPIO26", "oled2:SDA", "yellow", []],
+    
+    ["esp32:GPIO32", "buzzer:NEG", "gray", []],
+    ["esp32:GPIO33", "buzzer:POS", "red", []],
+    
+    ["esp32:GPIO35", "ledRed:GND", "blue", []],
+    ["esp32:GPIO34", "ledRed:VCC", "red", []],
+    
+    ["esp32:GPIO27", "ledGreen:GND", "blue", []],
+    ["esp32:GPIO14", "ledGreen:VCC", "green", []],
+    
+    ["esp32:GPIO15", "servo:GND", "blue", []],
+    ["esp32:5V", "servo:VCC", "red", []],
+    ["esp32:GPIO13", "servo:PWM", "orange", []],
+    
+    ["esp32:GPIO36", "btnAdmin:GND", "blue", []],
+    ["esp32:GPIO39", "btnAdmin:VCC", "green", []]
   ]
 }
